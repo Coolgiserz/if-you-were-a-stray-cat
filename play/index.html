@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0c202e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>如逸村</title>
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#081923;overflow:hidden;overscroll-behavior:none;color:#fff1d0;font:17px system-ui,sans-serif}
+body{position:fixed;top:0;left:0;width:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;place-items:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+canvas{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;outline:none;touch-action:none}
+#cover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:linear-gradient(#0a2131,#214355 58%,#9e7063);isolation:isolate}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#cover[hidden]{display:none}
+main{padding:1em;transform:translateY(-6vh)}
+h1{margin:0;letter-spacing:.13em;text-indent:.13em;font:500 clamp(48px,9vw,100px) Georgia,'Songti SC',serif;text-shadow:0 4px 18px #081923}
+small{color:#ffe1a7;letter-spacing:.32em;display:block;margin:8px auto 36px}
+#rail{width:min(65vw,320px);height:5px;background:#ffffff30;border-radius:6px;margin:18px auto;overflow:hidden}
+#fill{background:#ffd18a;width:0;height:100%;transition:width .25s}
+#info{font-size:16px;letter-spacing:.06em;line-height:1.7;max-width:510px;margin:auto;white-space:pre-line}
+button{border:0;border-radius:50px;background:#ffda91;color:#192d39;font:600 18px system-ui;padding:15px 48px;margin-top:14px;cursor:pointer}
+@media(max-height:450px){main{transform:none}h1{font-size:clamp(32px,12vh,56px)}small{margin-bottom:10px}#rail{margin:10px auto}#info{font-size:14px}}
+@media(max-width:450px){small{font-size:13px;letter-spacing:.19em}#info{font-size:15px}}
+</style><link rel="icon" href="index.icon.png"></head>
+<body>
+<canvas id="canvas" tabindex="0" width="1280" height="720" aria-label="如逸村网页试玩"></canvas>
+<div id="cover">
+<svg id="sky" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<radialGradient id="glow"><stop stop-color="#ffd198" stop-opacity=".36"/><stop offset="1" stop-color="#f5ae7d" stop-opacity="0"/></radialGradient>
+<pattern id="lights" width="182" height="125" patternUnits="userSpaceOnUse"><rect width="182" height="125" fill="#142d3c"/><path stroke="#f5bb7a" stroke-width="12" d="M20 24h17m12 0h17m71 31h18M76 91h17"/><path stroke="#315061" stroke-width="12" d="M21 54h15m71-31h16m11 0h16M21 91h15"/></pattern>
+</defs>
+<circle cx="947" cy="184" r="182" fill="url(#glow)"/><circle cx="947" cy="184" r="51" fill="#ffe2ab"/>
+<path fill="#283c4b" d="M0 700V400h115v-48h55v115h99v-63h95v100h81v-46h65v54h179v-58h154v-29h104v-60h139v68h114v267Z"/>
+<path fill="url(#lights)" d="M0 700V420h126v72h127v50h180v61h151v-66h114v16h108v-65h163v-49h101v-55h130v316Z"/>
+<g fill="#0b1d29"><path d="M0 622l301-35 275 113H0Zm1200-73-357 60-244 91h601Z"/><path d="M203 598q-16-39 15-81l-4-31 18 11q18-5 27-1l14-15-1 32q27 57 5 79Z"/><path fill="none" stroke="#0b1d29" stroke-width="13" stroke-linecap="round" d="M225 584c-91 10-58-50-114-38"/></g>
+<g fill="none" stroke="#0d2230" stroke-width="4"><path d="M0 139Q389 340 1200 29M0 188Q404 354 1200 41" opacity=".46"/></g>
+</svg>
+<main><h1>如逸村</h1><small>二十五厘米的蓝天</small>
+<div id="rail"><div id="fill"></div></div><div id="info" role="status">正在准备街区…</div>
+<button id="retry" hidden onclick="location.reload()">重新载入</button></main></div>
+<script src="index.js"></script>
+<script>
+const config={"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "index", "experimentalVK": true, "fileSizes": {"index.pck": 12583432, "index.wasm": 32012415}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
+const el=id=>document.getElementById(id);
+const canvas=el("canvas");
+// Keep the input scheme stable through rotation, split view and resize.
+// A touch-capable laptop with a primary trackpad still uses the desktop HUD.
+const override=new URLSearchParams(location.search).get('input');
+const touch=override==='touch'||(override!=='keyboard'&&
+ (matchMedia('(pointer: coarse)').matches ||
+ (navigator.maxTouchPoints>0 && !matchMedia('(pointer: fine)').matches)));
+let unlocks=0;
+document.addEventListener('pointerlockchange',()=>{
+ if(!document.pointerLockElement && window.tabletFrame)window.tabletFrame.unlocks=++unlocks;
+});
+canvas.addEventListener('pointerdown',()=>canvas.focus({preventScroll:true}));
+canvas.addEventListener('keydown',e=>{
+ if(e.key==='Tab'||e.key===' '||e.key.startsWith('Arrow'))e.preventDefault();
+});
+// Safari can resize its visible area without changing the device orientation.
+// Match both axes, with a bounded framebuffer even on Retina displays.
+const viewport=window.visualViewport;
+let pending=0;
+function fit(){
+ pending=0;
+ const width=viewport?.width || innerWidth, height=viewport?.height || innerHeight;
+ if(width<1 || height<1)return;
+ Object.assign(document.body.style,{width:width+'px',height:height+'px',
+   left:(viewport?.offsetLeft||0)+'px',top:(viewport?.offsetTop||0)+'px'});
+ const style=getComputedStyle(document.body);
+ window.tabletFrame={touch,unlocks,width,height,left:parseFloat(style.paddingLeft),right:parseFloat(style.paddingRight),
+   top:parseFloat(style.paddingTop),bottom:parseFloat(style.paddingBottom)};
+ // A short phone viewport needs fewer pixels than a tablet, regardless of DPR.
+ const phone=Math.min(width,height)<560;
+ const budget=phone?650000:1000000;
+ const scale=Math.min(devicePixelRatio||1,Math.sqrt(budget/(width*height)),(phone?1200:1600)/Math.max(width,height));
+ const x=Math.max(1,Math.round(width*scale)), y=Math.max(1,Math.round(height*scale));
+ if(canvas.width!==x)canvas.width=x;
+ if(canvas.height!==y)canvas.height=y;
+}
+function schedule(){if(!pending)pending=requestAnimationFrame(fit)}
+for(const event of ['resize','orientationchange','pageshow'])window.addEventListener(event,schedule);
+viewport?.addEventListener('resize',schedule);
+viewport?.addEventListener('scroll',schedule);
+fit();
+canvas.oncontextmenu=()=>false;
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+function failed(e){
+ console.error(e);
+ el('cover').hidden=false;
+ el('rail').hidden=true;
+ el('info').textContent='街区没能载入。请使用支持 WebGL 2 的新版 Safari 或 Chrome，检查网络后重试。';
+ el('retry').hidden=false;
+}
+canvas.addEventListener('webglcontextlost',failed);
+try{
+ if(!window.WebAssembly || !window.WebGL2RenderingContext)throw Error("WebAssembly / WebGL 2");
+ const game=new Engine(config);
+ game.startGame({canvas,onProgress:(done,total)=>{
+   if(!total)return;
+   const percent=Math.min(100,Math.floor(100*done/total));
+   el("fill").style.width=percent+'%';
+   el("info").textContent=percent<100?'正在载入街区　'+percent+'%':'正在点亮巷灯…';
+ }}).then(()=>{fit();el('cover').hidden=true;canvas.focus({preventScroll:true})}).catch(failed);
+}catch(e){failed(e)}
+</script></body></html>

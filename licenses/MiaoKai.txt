@@ -1,0 +1,5 @@
+Miao Kai Core and Miao Kai Extra are character subsets derived from
+LXGW WenKai Regular, renamed for redistribution under the SIL Open
+Font License 1.1. See OFL.txt for the copyright and full license.
+The two subsets preserve the source font's Unicode code point coverage.
+Godot loads them through assets/fonts/MiaoKai.tres.

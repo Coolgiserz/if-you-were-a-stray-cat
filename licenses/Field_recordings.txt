@@ -1,0 +1,29 @@
+Real cat calls in Ruyi Village · Audio credits
+For the game version, see the title screen or Playtest.txt.
+
+All recordings below are released under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+coax_a.wav, coax_b.wav, coax_c.wav and muffled.wav
+ANMLCat_Domestic Cat Meows 01_KVV AUDIO_FREE, KVV_Audio
+https://freesound.org/people/KVV_Audio/sounds/728095/
+Three calls from the same domestic cat, Freesound HQ preview.
+Takes at 0.008–0.708, 1.723–2.395 and 3.409–4.184 seconds.
+The last take also has a low-pass version at 1.4 kHz for carrying objects.
+
+hiss.wav
+Cat hissing, Zabuhailo
+https://freesound.org/people/Zabuhailo/sounds/146960/
+https://commons.wikimedia.org/wiki/File:Cat_hissing_-_Zabuhailo.wav
+Excerpt at 1.275–2.155 seconds. The initial unrelated sound is omitted.
+
+meow.wav
+Maullido de gata hembra joven, George Miquilena
+https://commons.wikimedia.org/wiki/File:Maullido_de_gata_hembra_joven.ogg
+
+siam.wav
+Meow of a Siamese cat, freemaster2
+https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav
+
+All clips use mono PCM with edge fades, low-frequency filtering,
+level adjustment and trimming. The separate purr loop is synthesized.
