@@ -34,3 +34,18 @@ https://freesound.org/people/megrez7274/sounds/508686/
 CC0 1.0. HQ preview excerpts at 0.183–0.415 and 1.025–1.273 seconds.
 High-pass filtering, level adjustment and edge fades. Short reactions during duels.
 The paw, body and landing effects are original synthesized foley (tools/duel_audio.py).
+
+Duel vocalizations · Freesound CC0 1.0 HQ preview excerpts (seconds)
+yowl.wav · 0–1.890 · catHowls1.wav by Zabuhailo
+https://freesound.org/people/Zabuhailo/sounds/146976/
+howl_low.wav · 2.690–5.120 and growl.wav · 0.050–1.560
+catGrowlsAndHowling.wav by Zabuhailo
+https://freesound.org/people/Zabuhailo/sounds/146967/
+growl_low.wav · 2.360–4.180 · Angry cat by locontrario23
+https://freesound.org/people/locontrario23/sounds/395916/
+hiss_short.wav · 0.215–0.990 and hiss_sharp.wav · 3.095–3.880
+Very angry cat by locontrario23
+https://freesound.org/people/locontrario23/sounds/395917/
+yowl_short.wav · 0.275–1.420 · Siamese Cat Yowls by tcurless (Sydney)
+https://freesound.org/people/tcurless/sounds/826683/
+Mono 44.1 kHz, high-pass, edge fades and gain only. See tools/duel_calls.py.
