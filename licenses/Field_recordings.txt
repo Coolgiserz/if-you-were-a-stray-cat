@@ -27,3 +27,10 @@ https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav
 
 All clips use mono PCM with edge fades, low-frequency filtering,
 level adjustment and trimming. The separate purr loop is synthesized.
+
+startle_a.wav and startle_b.wav
+SND_CatHighMeows.wav, megrez7274 (Morgana)
+https://freesound.org/people/megrez7274/sounds/508686/
+CC0 1.0. HQ preview excerpts at 0.183–0.415 and 1.025–1.273 seconds.
+High-pass filtering, level adjustment and edge fades. Short reactions during duels.
+The paw, body and landing effects are original synthesized foley (tools/duel_audio.py).
